@@ -3687,7 +3687,7 @@
       "2026-08-31"
     ]
   },
-  "generatedAt": "2026-11-30T04:14:25.676Z",
+  "generatedAt": "2026-11-30T14:30:04.838Z",
   "source": "登記完了予定日（50法務局対応・履歴蓄積）",
   "fetchPolicy": {
     "mode": "scheduledSnapshot",
@@ -3704,7 +3704,7 @@
         "https://houmukyoku.moj.go.jp/sapporo/static/page000061.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "hakodate",
@@ -3714,7 +3714,7 @@
         "https://houmukyoku.moj.go.jp/hakodate/static/Kanryouyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "asahikawa",
@@ -3724,7 +3724,7 @@
         "https://houmukyoku.moj.go.jp/asahikawa/static/touki.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kushiro",
@@ -3734,7 +3734,7 @@
         "https://houmukyoku.moj.go.jp/kushiro/static/page000075.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "sendai",
@@ -3744,7 +3744,7 @@
         "https://houmukyoku.moj.go.jp/sendai/static/Touki_kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "fukushima",
@@ -3754,7 +3754,7 @@
         "https://houmukyoku.moj.go.jp/fukushima/static/HP.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "yamagata",
@@ -3764,7 +3764,7 @@
         "https://houmukyoku.moj.go.jp/yamagata/static/sinkanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "morioka",
@@ -3774,7 +3774,7 @@
         "https://houmukyoku.moj.go.jp/morioka/static/category_00015.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "akita",
@@ -3784,7 +3784,7 @@
         "https://houmukyoku.moj.go.jp/akita/static/newpege1.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "aomori",
@@ -3794,7 +3794,7 @@
         "https://houmukyoku.moj.go.jp/aomori/static/kanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "tokyo",
@@ -3833,7 +3833,7 @@
         "https://houmukyoku.moj.go.jp/tokyo/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "yokohama",
@@ -3843,7 +3843,7 @@
         "https://houmukyoku.moj.go.jp/yokohama/static/kanryoyoteibi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "saitama",
@@ -3853,7 +3853,7 @@
         "https://houmukyoku.moj.go.jp/saitama/content/001142352.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "chiba",
@@ -3863,7 +3863,7 @@
         "https://houmukyoku.moj.go.jp/chiba/static/kanryoyoteibi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "mito",
@@ -3873,7 +3873,7 @@
         "https://houmukyoku.moj.go.jp/mito/static/kanryouyoteibi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "utsunomiya",
@@ -3883,7 +3883,7 @@
         "https://houmukyoku.moj.go.jp/utsunomiya/static/kanryouPage.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "maebashi",
@@ -3893,7 +3893,7 @@
         "https://houmukyoku.moj.go.jp/maebashi/content/001253538.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kofu",
@@ -3903,7 +3903,7 @@
         "https://houmukyoku.moj.go.jp/kofu/static/kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "nagano",
@@ -3913,7 +3913,7 @@
         "https://houmukyoku.moj.go.jp/nagano/static/kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "niigata",
@@ -3923,7 +3923,7 @@
         "https://houmukyoku.moj.go.jp/niigata/static/yotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "shizuoka",
@@ -3933,7 +3933,7 @@
         "https://houmukyoku.moj.go.jp/shizuoka/static/yotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "nagoya",
@@ -3943,7 +3943,7 @@
         "https://houmukyoku.moj.go.jp/nagoya/static/toukikanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "gifu",
@@ -3953,7 +3953,7 @@
         "https://houmukyoku.moj.go.jp/gifu/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "tsu",
@@ -3963,7 +3963,7 @@
         "https://houmukyoku.moj.go.jp/tsu/static/toki_kanryo.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "fukui",
@@ -3973,7 +3973,7 @@
         "https://houmukyoku.moj.go.jp/fukui/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kanazawa",
@@ -3983,7 +3983,7 @@
         "https://houmukyoku.moj.go.jp/kanazawa/static/kanryouyoteibi.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "toyama",
@@ -3993,7 +3993,7 @@
         "https://houmukyoku.moj.go.jp/toyama/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "osaka",
@@ -4003,7 +4003,7 @@
         "https://houmukyoku.moj.go.jp/osaka/static/kanryobi.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kyoto",
@@ -4013,7 +4013,7 @@
         "https://houmukyoku.moj.go.jp/kyoto/content/001474596.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kobe",
@@ -4023,7 +4023,7 @@
         "https://houmukyoku.moj.go.jp/kobe/content/001474593.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "nara",
@@ -4033,7 +4033,7 @@
         "https://houmukyoku.moj.go.jp/nara/content/001137057.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "otsu",
@@ -4043,7 +4043,7 @@
         "https://houmukyoku.moj.go.jp/otsu/content/001474585.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "wakayama",
@@ -4053,7 +4053,7 @@
         "https://houmukyoku.moj.go.jp/wakayama/content/001153033.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "hiroshima",
@@ -4063,7 +4063,7 @@
         "https://houmukyoku.moj.go.jp/hiroshima/static/kanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "okayama",
@@ -4073,7 +4073,7 @@
         "https://houmukyoku.moj.go.jp/okayama/content/000134164.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "yamaguchi",
@@ -4083,7 +4083,7 @@
         "https://houmukyoku.moj.go.jp/yamaguchi/static/kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "tottori",
@@ -4093,7 +4093,7 @@
         "https://houmukyoku.moj.go.jp/tottori/content/000135641.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "matsue",
@@ -4103,7 +4103,7 @@
         "https://houmukyoku.moj.go.jp/matsue/content/001471125.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "takamatsu",
@@ -4113,7 +4113,7 @@
         "https://houmukyoku.moj.go.jp/takamatsu/content/001474574.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "tokushima",
@@ -4123,7 +4123,7 @@
         "https://houmukyoku.moj.go.jp/tokushima/content/001474383.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kochi",
@@ -4133,7 +4133,7 @@
         "https://houmukyoku.moj.go.jp/kochi/content/001414262.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "matsuyama",
@@ -4143,7 +4143,7 @@
         "https://houmukyoku.moj.go.jp/matsuyama/content/001469548.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "saga",
@@ -4153,7 +4153,7 @@
         "https://houmukyoku.moj.go.jp/saga/static/saga.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "fukuoka",
@@ -4163,7 +4163,7 @@
         "https://houmukyoku.moj.go.jp/fukuoka/static/kanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "nagasaki",
@@ -4173,7 +4173,7 @@
         "https://houmukyoku.moj.go.jp/nagasaki/content/000133576.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kumamoto",
@@ -4183,7 +4183,7 @@
         "https://houmukyoku.moj.go.jp/kumamoto/content/001474580.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "oita",
@@ -4193,7 +4193,7 @@
         "https://houmukyoku.moj.go.jp/oita/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "kagoshima",
@@ -4203,7 +4203,7 @@
         "https://houmukyoku.moj.go.jp/kagoshima/content/001474479.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "miyazaki",
@@ -4213,7 +4213,7 @@
         "https://houmukyoku.moj.go.jp/miyazaki/page000082_00002.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     },
     {
       "id": "naha",
@@ -4223,19 +4223,19 @@
         "https://houmukyoku.moj.go.jp/naha/static/toukikanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-11-30T04:14:25.676Z"
+      "lastSuccessfulFetchAt": "2026-11-30T14:30:04.838Z"
     }
   ],
   "note": "AM/PMは区別せず、同一申請日の遅い方の完了予定日を採用。不動産（表示）登記は対象外。過去に取得できた申請日データは履歴として保持。",
   "history": {
     "enabled": true,
     "startedAt": "2026-06-24T02:45:48.241Z",
-    "previousGeneratedAt": "2026-11-29T03:46:02.927Z",
-    "currentEntries": 12371,
-    "retainedEntries": 47757,
-    "addedEntries": 471,
-    "updatedEntries": 24,
-    "totalEntries": 60128
+    "previousGeneratedAt": "2026-11-30T04:14:25.676Z",
+    "currentEntries": 12370,
+    "retainedEntries": 47774,
+    "addedEntries": 16,
+    "updatedEntries": 0,
+    "totalEntries": 60144
   },
   "jurisdictions": [
     {
@@ -5338,8 +5338,8 @@
       "commercial": 331
     },
     "nagoya": {
-      "realEstate": 1573,
-      "commercial": 232
+      "realEstate": 1587,
+      "commercial": 234
     },
     "gifu": {
       "realEstate": 826,
@@ -16584,7 +16584,6 @@
     "nagoya": {
       "realEstate": {
         "一宮支局": [
-          "2026-11-13",
           "2026-11-16",
           "2026-11-17",
           "2026-11-18",
@@ -16593,10 +16592,10 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "岡崎支局": [
-          "2026-11-12",
           "2026-11-13",
           "2026-11-16",
           "2026-11-17",
@@ -16606,18 +16605,18 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "刈谷支局": [
-          "2026-11-19",
           "2026-11-20",
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "春日井支局": [
-          "2026-11-13",
           "2026-11-16",
           "2026-11-17",
           "2026-11-18",
@@ -16626,49 +16625,48 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "新城支局": [
-          "2026-11-18",
           "2026-11-19",
           "2026-11-20",
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "西尾支局": [
-          "2026-11-17",
-          "2026-11-18",
           "2026-11-19",
           "2026-11-20",
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "津島支局": [
-          "2026-11-17",
           "2026-11-18",
           "2026-11-19",
           "2026-11-20",
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "熱田出張所": [
-          "2026-11-17",
           "2026-11-18",
           "2026-11-19",
           "2026-11-20",
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "半田支局": [
-          "2026-11-16",
           "2026-11-17",
           "2026-11-18",
           "2026-11-19",
@@ -16676,18 +16674,18 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "豊橋支局": [
-          "2026-11-19",
           "2026-11-20",
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "豊川出張所": [
-          "2026-11-13",
           "2026-11-16",
           "2026-11-17",
           "2026-11-18",
@@ -16696,10 +16694,10 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "豊田支局": [
-          "2026-11-16",
           "2026-11-17",
           "2026-11-18",
           "2026-11-19",
@@ -16707,10 +16705,10 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "本局登記部門": [
-          "2026-11-16",
           "2026-11-17",
           "2026-11-18",
           "2026-11-19",
@@ -16718,10 +16716,10 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "名東出張所": [
-          "2026-11-16",
           "2026-11-17",
           "2026-11-18",
           "2026-11-19",
@@ -16729,12 +16727,12 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ]
       },
       "commercial": {
         "岡崎支局": [
-          "2026-11-12",
           "2026-11-13",
           "2026-11-16",
           "2026-11-17",
@@ -16744,10 +16742,10 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ],
         "本局登記部門": [
-          "2026-11-16",
           "2026-11-17",
           "2026-11-18",
           "2026-11-19",
@@ -16755,7 +16753,8 @@
           "2026-11-24",
           "2026-11-25",
           "2026-11-26",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-11-30"
         ]
       }
     },
@@ -19213,7 +19212,7 @@
       "commercial": 15
     },
     "nagoya": {
-      "realEstate": 120,
+      "realEstate": 119,
       "commercial": 20
     },
     "gifu": {
@@ -53441,7 +53440,8 @@
           "2026-11-24": "2026-12-03",
           "2026-11-25": "2026-12-04",
           "2026-11-26": "2026-12-07",
-          "2026-11-27": "2026-12-09"
+          "2026-11-27": "2026-12-09",
+          "2026-11-30": "2026-12-11"
         },
         "岡崎支局": {
           "2026-06-09": "2026-06-18",
@@ -53559,7 +53559,8 @@
           "2026-11-24": "2026-12-08",
           "2026-11-25": "2026-12-09",
           "2026-11-26": "2026-12-10",
-          "2026-11-27": "2026-12-11"
+          "2026-11-27": "2026-12-11",
+          "2026-11-30": "2026-12-14"
         },
         "刈谷支局": {
           "2026-06-16": "2026-06-24",
@@ -53672,7 +53673,8 @@
           "2026-11-24": "2026-12-01",
           "2026-11-25": "2026-12-02",
           "2026-11-26": "2026-12-03",
-          "2026-11-27": "2026-12-04"
+          "2026-11-27": "2026-12-04",
+          "2026-11-30": "2026-12-08"
         },
         "春日井支局": {
           "2026-06-15": "2026-06-24",
@@ -53786,7 +53788,8 @@
           "2026-11-24": "2026-12-04",
           "2026-11-25": "2026-12-07",
           "2026-11-26": "2026-12-08",
-          "2026-11-27": "2026-12-10"
+          "2026-11-27": "2026-12-10",
+          "2026-11-30": "2026-12-11"
         },
         "新城支局": {
           "2026-06-16": "2026-06-24",
@@ -53899,7 +53902,8 @@
           "2026-11-24": "2026-12-02",
           "2026-11-25": "2026-12-03",
           "2026-11-26": "2026-12-04",
-          "2026-11-27": "2026-12-07"
+          "2026-11-27": "2026-12-07",
+          "2026-11-30": "2026-12-08"
         },
         "西尾支局": {
           "2026-06-17": "2026-06-24",
@@ -54011,7 +54015,8 @@
           "2026-11-24": "2026-12-02",
           "2026-11-25": "2026-12-02",
           "2026-11-26": "2026-12-03",
-          "2026-11-27": "2026-12-04"
+          "2026-11-27": "2026-12-04",
+          "2026-11-30": "2026-12-07"
         },
         "津島支局": {
           "2026-06-16": "2026-06-24",
@@ -54124,7 +54129,8 @@
           "2026-11-24": "2026-12-02",
           "2026-11-25": "2026-12-03",
           "2026-11-26": "2026-12-04",
-          "2026-11-27": "2026-12-07"
+          "2026-11-27": "2026-12-07",
+          "2026-11-30": "2026-12-08"
         },
         "熱田出張所": {
           "2026-06-17": "2026-06-24",
@@ -54236,7 +54242,8 @@
           "2026-11-24": "2026-12-02",
           "2026-11-25": "2026-12-03",
           "2026-11-26": "2026-12-07",
-          "2026-11-27": "2026-12-08"
+          "2026-11-27": "2026-12-08",
+          "2026-11-30": "2026-12-11"
         },
         "半田支局": {
           "2026-06-11": "2026-06-23",
@@ -54352,7 +54359,8 @@
           "2026-11-24": "2026-12-03",
           "2026-11-25": "2026-12-04",
           "2026-11-26": "2026-12-07",
-          "2026-11-27": "2026-12-08"
+          "2026-11-27": "2026-12-08",
+          "2026-11-30": "2026-12-11"
         },
         "豊橋支局": {
           "2026-06-17": "2026-06-24",
@@ -54464,7 +54472,8 @@
           "2026-11-24": "2026-12-01",
           "2026-11-25": "2026-12-02",
           "2026-11-26": "2026-12-04",
-          "2026-11-27": "2026-12-08"
+          "2026-11-27": "2026-12-08",
+          "2026-11-30": "2026-12-09"
         },
         "豊川出張所": {
           "2026-06-15": "2026-06-23",
@@ -54578,7 +54587,8 @@
           "2026-11-24": "2026-12-04",
           "2026-11-25": "2026-12-07",
           "2026-11-26": "2026-12-08",
-          "2026-11-27": "2026-12-09"
+          "2026-11-27": "2026-12-09",
+          "2026-11-30": "2026-12-10"
         },
         "豊田支局": {
           "2026-06-10": "2026-06-24",
@@ -54695,7 +54705,8 @@
           "2026-11-24": "2026-12-03",
           "2026-11-25": "2026-12-04",
           "2026-11-26": "2026-12-07",
-          "2026-11-27": "2026-12-08"
+          "2026-11-27": "2026-12-08",
+          "2026-11-30": "2026-12-09"
         },
         "本局登記部門": {
           "2026-06-09": "2026-06-24",
@@ -54813,7 +54824,8 @@
           "2026-11-24": "2026-12-03",
           "2026-11-25": "2026-12-04",
           "2026-11-26": "2026-12-07",
-          "2026-11-27": "2026-12-10"
+          "2026-11-27": "2026-12-10",
+          "2026-11-30": "2026-12-15"
         },
         "名東出張所": {
           "2026-06-12": "2026-06-24",
@@ -54928,7 +54940,8 @@
           "2026-11-24": "2026-12-04",
           "2026-11-25": "2026-12-07",
           "2026-11-26": "2026-12-08",
-          "2026-11-27": "2026-12-09"
+          "2026-11-27": "2026-12-09",
+          "2026-11-30": "2026-12-11"
         }
       },
       "commercial": {
@@ -55048,7 +55061,8 @@
           "2026-11-24": "2026-12-01",
           "2026-11-25": "2026-12-02",
           "2026-11-26": "2026-12-03",
-          "2026-11-27": "2026-12-04"
+          "2026-11-27": "2026-12-04",
+          "2026-11-30": "2026-12-07"
         },
         "本局登記部門": {
           "2026-06-09": "2026-06-19",
@@ -55166,7 +55180,8 @@
           "2026-11-24": "2026-12-02",
           "2026-11-25": "2026-12-03",
           "2026-11-26": "2026-12-04",
-          "2026-11-27": "2026-12-07"
+          "2026-11-27": "2026-12-07",
+          "2026-11-30": "2026-12-08"
         }
       }
     },
