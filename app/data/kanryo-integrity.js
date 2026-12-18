@@ -1,1 +1,1 @@
-window.KANRYO_DATA_INTEGRITY = {"algorithm":"SHA-256","sha256":"33dd280ac5a92c77acbfe5a73b55cfb9c1af23f48f73c84c3ac37ad7a8d33a9b","dataGeneratedAt":"2026-12-18T08:23:26.931Z","generatedAt":"2026-12-18T08:23:26.966Z"};
+window.KANRYO_DATA_INTEGRITY = {"algorithm":"SHA-256","sha256":"f79af624ae7c3e7b83a1352917aa1803179937490cf3079ece9e7dfacd02cb0a","dataGeneratedAt":"2026-12-18T15:46:37.339Z","generatedAt":"2026-12-18T15:46:37.386Z"};
