@@ -1,6 +1,6 @@
 // Generated from https://www.moj.go.jp/MINJI/minji60.html
-// Updated at 2026-12-23 20:28
-window.MOJ_SIGNATURE_DATA_UPDATED_AT = "2026-12-23 20:28";
+// Updated at 2026-12-24 12:15
+window.MOJ_SIGNATURE_DATA_UPDATED_AT = "2026-12-24 12:15";
 window.MOJ_SIGNATURE_OTHER_SERVICES = [
   {
     "name": "Adobe Acrobat Sign",
