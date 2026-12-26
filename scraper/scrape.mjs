@@ -593,6 +593,10 @@ function addEntry(stores, jurisdictionId, typeId, officeName, baseYear, applied,
   const { applyYear, completeYear } = resolveYears(baseYear, applied.mm, completed.mm);
   const applyISO = iso(applyYear, applied.mm, applied.dd);
   const completeISO = iso(completeYear, completed.mm, completed.dd);
+  addIsoEntry(stores, jurisdictionId, typeId, officeName, applyISO, completeISO);
+}
+
+function addIsoEntry(stores, jurisdictionId, typeId, officeName, applyISO, completeISO) {
   const office = (stores[jurisdictionId][typeId][officeName] ||= {});
   // 同一申請日でAM/PM等の複数行がある場合は、遅い完了予定日を採用。
   if (!office[applyISO] || completeISO > office[applyISO]) office[applyISO] = completeISO;
@@ -979,9 +983,59 @@ function compactPdfText(text) {
 }
 
 
+// 奈良のPDFには年がなく、更新日と各セルの曜日がある。更新日をJSTの取得日で
+// 確定させ、申請日→完了日を順に割り当てる。更新日・曜日と矛盾する場合は
+// 年を推測して公開せず、局単位の取得エラーとして扱う。
+const NARA_DATE_RE = /^(?:令和\s*(\d+)\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*[（(]\s*([日月火水木金土])(?:曜日)?\s*[）)]\s*(?:更新)?$/;
+function parseNaraDate(text) {
+  const match = normalizeNumbers(text).trim().match(NARA_DATE_RE);
+  if (!match) throw new Error("奈良PDFの日付・曜日が特定できません: " + text);
+  return { year: match[1] ? 2018 + Number(match[1]) : null, mm: Number(match[2]), dd: Number(match[3]), weekday: match[4] };
+}
+function naraDateISO(parts, year) {
+  if (parts.year !== null && parts.year !== year) throw new Error("奈良PDFの明示年が更新日と矛盾しています。");
+  const date = iso(year, parts.mm, parts.dd);
+  const parsed = new Date(date + "T00:00:00Z");
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date ||
+      "日月火水木金土"[parsed.getUTCDay()] !== parts.weekday) {
+    throw new Error("奈良PDFの日付と曜日が一致しません: " + date + " (" + parts.weekday + ")");
+  }
+  return date;
+}
+function naraUpdateISO(items, now) {
+  const today = new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+  const year = Number(today.slice(0, 4));
+  const updates = [...new Set(items.filter(i => /更新\s*$/.test(i.text) && parseMD(i.text)).map(i => {
+    const parts = parseNaraDate(i.text);
+    // 直近の月日を採用。曜日が合わなくても過去の年を探し直さない。
+    const updateYear = iso(year, parts.mm, parts.dd) > today ? year - 1 : year;
+    const update = naraDateISO(parts, updateYear);
+    if ((Date.parse(today) - Date.parse(update)) > 45 * 86400000)
+      throw new Error("奈良PDFの更新日が取得日より古すぎます: " + update);
+    return update;
+  }))];
+  if (updates.length !== 1) throw new Error("奈良PDFの更新日を一意に特定できません。");
+  return updates[0];
+}
+function naraDatePair(update, appliedText, completedText) {
+  const applied = parseNaraDate(appliedText), completed = parseNaraDate(completedText);
+  const updateYear = Number(update.slice(0, 4));
+  const appliedYear = iso(updateYear, applied.mm, applied.dd) > update ? updateYear - 1 : updateYear;
+  const applyISO = naraDateISO(applied, appliedYear);
+  // 申請日は掲載更新日以前。完了予定日は申請日と同年か翌年。
+  if ((Date.parse(update) - Date.parse(applyISO)) > 90 * 86400000)
+    throw new Error("奈良PDFの申請日が更新日から離れすぎています: " + applyISO);
+  const completeYear = iso(appliedYear, completed.mm, completed.dd) < applyISO ? appliedYear + 1 : appliedYear;
+  const completeISO = naraDateISO(completed, completeYear);
+  if ((Date.parse(completeISO) - Date.parse(applyISO)) > 180 * 86400000)
+    throw new Error("奈良PDFの完了予定日が申請日から離れすぎています: " + completeISO);
+  return {applyISO, completeISO};
+}
+
 // Match actual PDF coordinates: merged application-date cells and split labels
 // must never turn a completion date into an application date.
-function parseMatrixCoordinateItems(items, stores, jurisdiction) {
+function parseMatrixCoordinateItems(items, stores, jurisdiction, now = Date.now()) {
+  const naraUpdate = jurisdiction.id === "nara" ? naraUpdateISO(items, now) : null;
   const baseYear = reiwaToYear([...items].sort((a,b)=>a.pageNo-b.pageNo||b.y-a.y).map(i => i.text).join(" "));
   for (const pageNo of new Set(items.map(i => i.pageNo))) {
     const page = items.filter(i => i.pageNo === pageNo);
@@ -1041,7 +1095,12 @@ function parseMatrixCoordinateItems(items, stores, jurisdiction) {
           const header = [...headers].sort((a,b)=>Math.abs(a.x-date.x)-Math.abs(b.x-date.x))[0];
           if (Math.abs(header.x-date.x)>25 || used.has(header.office)) throw new Error("完了日の列対応が不明です。");
           used.add(header.office);
-          addEntry(stores,jurisdiction.id,type,header.office,baseYear,parseMD(app.text),parseMD(date.text));
+          if (naraUpdate) {
+            const {applyISO, completeISO} = naraDatePair(naraUpdate, app.text, date.text);
+            addIsoEntry(stores,jurisdiction.id,type,header.office,applyISO,completeISO);
+          } else {
+            addEntry(stores,jurisdiction.id,type,header.office,baseYear,parseMD(app.text),parseMD(date.text));
+          }
         }
       }
     }
@@ -1652,6 +1711,14 @@ function buildOutput(stores, sourcePages, previousOutput, fetchErrors = {}) {
     for (const [type, offices] of Object.entries(previousOutput?.data?.[id] || {})) for (const [office, dates] of Object.entries(offices)) {
       const key = [id, type, office].join("|");
       const suspect = new Set(previousOutput?.parserRevision === "coordinates-20260928" ? (quarantinedDates[key] || []) : Object.keys(dates));
+      // 2026年12月の奈良PDFで年を1年古く処理した既存行を履歴のまま隔離する。
+      // 対象は2025年12月申請→2026年1月完了の行のみ（12月25日時点で43件）。
+      // 旧値を年だけずらして補完せず、公式PDFを再取得できた行だけ採用する。
+      if (id === "nara") {
+        for (const [date, due] of Object.entries(dates)) {
+          if (/^2025-12-/.test(date) && /^2026-01-/.test(due)) suspect.add(date);
+        }
+      }
       for (const date of Object.keys(current.data?.[id]?.[type]?.[office] || {})) suspect.delete(date);
       if (suspect.size) quarantinedDates[key] = [...suspect].sort(); else delete quarantinedDates[key];
     }

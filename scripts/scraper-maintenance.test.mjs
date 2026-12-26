@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { JURISDICTIONS, makeStores, parseMatrixCoordinateItems, parseOfficeCoordinateItems, parsePdfMatrixRows, validateJurisdiction, extractPdfLink, parseHtmlSequentialOfficeTables, fetchIndexLinkedPages } from '../scraper/scrape.mjs';
+import { JURISDICTIONS, makeStores, parseMatrixCoordinateItems, parseOfficeCoordinateItems, parsePdfMatrixRows, validateJurisdiction, extractPdfLink, parseHtmlSequentialOfficeTables, fetchIndexLinkedPages, buildOutput } from '../scraper/scrape.mjs';
 const parse = id => {
  const j=JURISDICTIONS.find(j=>j.id===id), s=makeStores();
  const {items}=JSON.parse(fs.readFileSync(new URL(`fixtures/${id}-20260928.json`,import.meta.url)));
- (['maebashi','kobe'].includes(id)?parseOfficeCoordinateItems:parseMatrixCoordinateItems)(items,s,j);
+ (['maebashi','kobe'].includes(id)?parseOfficeCoordinateItems:parseMatrixCoordinateItems)(items,s,j,Date.parse("2026-09-28T03:00:00Z"));
  validateJurisdiction(s,j); return s[id];
 };
 test('宮崎: 2026-11-04 PDFの庁名上段を混入せず全9行・6列と商業本局を読む',()=>{
@@ -87,4 +87,64 @@ test('高知: 完了日行の y が ±1pt ぶれて行が割れても全5庁・�
  const commercial=['2026-11-26','2026-11-27','2026-11-30','2026-12-01','2026-12-02'];
  applications.forEach((a,r)=>expected.commercial.本局[a]=commercial[r]);
  assert.deepEqual(s.kochi,expected);
+});
+
+// 既存の公式奈良PDF(2026-09-28)の座標を使い、日付だけを置換した合成年末ケース。
+// 最新PDFの実値を写したfixtureではない。
+const nara = JURISDICTIONS.find(j=>j.id==='nara');
+const naraOriginal = JSON.parse(fs.readFileSync(new URL('fixtures/nara-20260928.json',import.meta.url))).items;
+const dateText = value => {
+ const date=new Date(value+'T00:00:00Z');
+ return Number(value.slice(5,7))+'月'+Number(value.slice(8))+'日('+'日月火水木金土'[date.getUTCDay()]+')';
+};
+const naraYearEndItems = (updated='2026-12-25') => {
+ const dates = {
+  '9月16日(水)':'2026-12-18','9月17日(木)':'2026-12-21','9月18日(金)':'2026-12-22',
+  '9月24日(木)':'2026-12-23','9月25日(金)':'2026-12-24','9月28日(月)':'2026-12-25',
+  '9月29日(火)':'2026-12-28','9月30日(水)':'2027-01-04','10月1日(木)':'2027-01-05',
+  '10月2日(金)':'2027-01-06','10月5日(月)':'2027-01-07','10月6日(火)':'2027-01-08',
+  '10月7日(水)':'2027-01-12','10月8日(木)':'2027-01-13','10月9日(金)':'2027-01-14',
+  '10月14日(水)':'2027-01-18','10月16日(金)':'2027-01-20'
+ };
+ return naraOriginal.map(item=>({...item,text:/更新$/.test(item.text)?dateText(updated)+'更新':dates[item.text]?dateText(dates[item.text]):item.text}));
+};
+test('奈良: 年末に12月申請→翌年1月完了となっても申請年が前年にずれない',()=>{
+ const s=makeStores();
+ parseMatrixCoordinateItems(naraYearEndItems(),s,nara,Date.parse('2026-12-25T10:26:34Z'));
+ validateJurisdiction(s,nara);
+ assert.equal(s.nara.realEstate.本局['2026-12-18'],'2027-01-08');
+ assert.equal(s.nara.realEstate.中和支局['2026-12-18'],'2026-12-28');
+ assert.equal(s.nara.commercial.本局['2026-12-18'],'2027-01-06');
+ assert.equal(Object.keys(s.nara.realEstate.本局).length,6);
+ assert.equal(Object.keys(s.nara.commercial.本局).length,6);
+ for (const offices of Object.values(s.nara)) for (const days of Object.values(offices)) assert.ok(Object.keys(days).every(d=>d.startsWith('2026-12-')));
+});
+test('奈良: 年始の更新日を基準に前年12月申請を正しく割り当てる',()=>{
+ const s=makeStores();
+ parseMatrixCoordinateItems(naraYearEndItems('2027-01-04'),s,nara,Date.parse('2027-01-04T01:00:00Z'));
+ assert.equal(s.nara.realEstate.本局['2026-12-18'],'2027-01-08');
+});
+test('奈良: 1月に12月更新PDFを取得しても翌年に誤ってずらさない',()=>{
+ const s=makeStores();
+ parseMatrixCoordinateItems(naraYearEndItems(),s,nara,Date.parse('2027-01-03T01:00:00Z'));
+ assert.equal(s.nara.realEstate.本局['2026-12-18'],'2027-01-08');
+});
+test('奈良: 更新日やセルの曜日が一致しなければ取得を失敗にする',()=>{
+ const items=naraYearEndItems();
+ assert.throws(()=>parseMatrixCoordinateItems(items.map(i=>i.text.endsWith('更新')?{...i,text:'12月25日(木)更新'}:i),makeStores(),nara,Date.parse('2026-12-25T10:00:00Z')),/曜日が一致しません/);
+ assert.throws(()=>parseMatrixCoordinateItems(items.map(i=>i.text==='1月8日(金)'?{...i,text:'1月8日(木)'}:i),makeStores(),nara,Date.parse('2026-12-25T10:00:00Z')),/曜日が一致しません/);
+ assert.throws(()=>parseMatrixCoordinateItems(items.filter(i=>!i.text.endsWith('更新')),makeStores(),nara,Date.parse('2026-12-25T10:00:00Z')),/更新日を一意に特定/);
+});
+test('奈良: 過去に年誤りで蓄積された年末行は保存したまま隔離し、正常年は残す',()=>{
+ const previous={parserRevision:'coordinates-20260928',data:{nara:{commercial:{本局:{
+  '2025-12-21':'2026-01-05','2025-12-28':'2026-01-06','2026-12-17':'2026-12-28','2025-12-07':'2025-12-15'
+ }}}}};
+ const s=makeStores();
+ parseMatrixCoordinateItems(naraYearEndItems(),s,nara,Date.parse('2026-12-25T10:00:00Z'));
+ const out=buildOutput(s,{},previous);
+ assert.equal(out.data.nara.commercial.本局['2025-12-21'],'2026-01-05');
+ assert.deepEqual(out.quarantinedDates['nara|commercial|本局'],['2025-12-21','2025-12-28']);
+ assert.equal(out.data.nara.commercial.本局['2026-12-17'],'2026-12-28');
+ assert.equal(out.data.nara.commercial.本局['2026-12-18'],'2027-01-06');
+ assert.ok(out.publishedDates.nara.commercial.本局.every(d=>d.startsWith('2026-12-')));
 });
