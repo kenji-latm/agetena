@@ -492,36 +492,51 @@ function normalizeNumbers(text) {
   return String(text || "").replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
 }
 
-// "令和8年" を西暦へ
-function reiwaToYear(text) {
-  const m = normalizeNumbers(text).match(/令和\s*(\d+)\s*年/);
-  return m ? 2018 + Number(m[1]) : new Date().getFullYear();
-}
-
-// "令和8年6月11日（木）AM" / "6月11日(木)" -> { mm, dd, ampm }
-const DATE_RE = /(?:令和\s*\d+\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(]\s*.?\s*[）)])?\s*(AM|PM|午前|午後)?/;
-const DATE_RE_GLOBAL = /(?:令和\s*\d+\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(]\s*.?\s*[）)])?\s*(AM|PM|午前|午後)?/g;
+// セルに年が明記されている場合は、その年を必ず残す。
+// 年のない日付は、申請分の掲載期間（東京の過去ページ等）または取得日のJSTを
+// 基準に申請年を決め、完了日が年をまたぐ場合は翌年とする。
+const DATE_SOURCE = String.raw`(?:(?:令和\s*(元|\d+)\s*年|((?:19|20)\d{2})\s*年)\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(]\s*([日月火水木金土])(?:曜日)?\s*[）)])?\s*(AM|PM|午前|午後)?`;
+const DATE_RE = new RegExp(DATE_SOURCE);
+const DATE_RE_GLOBAL = new RegExp(DATE_SOURCE, "g");
+const readDate = m => ({
+  year: m[1] ? 2018 + (m[1] === "元" ? 1 : Number(m[1])) : m[2] ? Number(m[2]) : null,
+  mm: Number(m[3]), dd: Number(m[4]), weekday: m[5] || null, ampm: m[6] || null,
+});
 
 function parseMD(s) {
   const m = normalizeNumbers(s).match(DATE_RE);
-  if (!m) return null;
-  return { mm: Number(m[1]), dd: Number(m[2]), ampm: m[3] || null };
+  return m ? readDate(m) : null;
 }
 
 function datesInText(s) {
-  return [...normalizeNumbers(s).matchAll(DATE_RE_GLOBAL)].map((m) => ({
-    mm: Number(m[1]),
-    dd: Number(m[2]),
-    ampm: m[3] || null,
-  }));
+  return [...normalizeNumbers(s).matchAll(DATE_RE_GLOBAL)].map(readDate);
 }
 
 function datesInSlashText(s) {
-  return [...normalizeNumbers(s).matchAll(/(\d{1,2})\s*[\/／]\s*(\d{1,2})(?:\s*(AM|PM|午前|午後))?/g)].map((m) => ({
-    mm: Number(m[1]),
-    dd: Number(m[2]),
-    ampm: m[3] || null,
-  }));
+  return [...normalizeNumbers(s).matchAll(/(?:(?:令和\s*(元|\d+)\s*年|((?:19|20)\d{2})\s*[年\/／])\s*)?(\d{1,2})\s*[\/／]\s*(\d{1,2})(?:\s*[（(]\s*([日月火水木金土])(?:曜日)?\s*[）)])?\s*(AM|PM|午前|午後)?/g)].map(readDate);
+}
+
+function jstDate(now = Date.now()) {
+  return new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+}
+function dateContext(text, now = Date.now()) {
+  const today = jstDate(now);
+  // 例えば「令和8年8月19日～8月27日申請分」。年始に再取得しても
+  // 過去のページを翌年の申請として読み替えない。
+  const normalized = normalizeNumbers(cleanText(text));
+  const rangeEnd = normalized.indexOf("申請分");
+  if (rangeEnd >= 0) {
+    const range = normalized.slice(Math.max(0, rangeEnd - 180), rangeEnd);
+    const parts = datesInText(range);
+    if (parts.length >= 2 && parts.at(-2).year && /[～〜~]/.test(range)) {
+      const [start, end] = parts.slice(-2);
+      const endYear = end.year ?? (start.year + (end.mm < start.mm ? 1 : 0));
+      const first = iso(start.year, start.mm, start.dd), last = iso(endYear, end.mm, end.dd);
+      if (first <= last && last <= today && Date.parse(last) - Date.parse(first) <= 90 * 86400000)
+        return { anchor: last, first, last };
+    }
+  }
+  return { anchor: today };
 }
 
 function hasMultipleOfficeNames(text) {
@@ -537,14 +552,18 @@ function singleOfficeFromPdfLine(line, jurisdiction) {
 
 const iso = (y, mm, dd) => `${y}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
 
-// 法務局ページの「令和○年」は完了予定日側の年として扱う。
-// 例: 令和8年ページで「12月26日申請 -> 1月8日完了」は 2025-12-26 -> 2026-01-08。
-function resolveYears(baseYear, appliedMonth, completedMonth) {
-  const crossesYear = completedMonth < appliedMonth;
-  return {
-    applyYear: crossesYear ? baseYear - 1 : baseYear,
-    completeYear: baseYear,
-  };
+// 日付に明示された年を優先する。年を推測する対象は年のないセルだけ。
+// 同じ月で完了日が申請日より前の場合は翌年にせず、既存の逆転検査に委ねる。
+function resolveDatePair(context, applied, completed) {
+  const crossesYear = completed.mm < applied.mm;
+  let applyYear = applied.year;
+  if (!applyYear && completed.year) applyYear = completed.year - (crossesYear ? 1 : 0);
+  if (!applyYear) {
+    const anchorYear = Number(context.anchor.slice(0, 4));
+    applyYear = iso(anchorYear, applied.mm, applied.dd) > context.anchor ? anchorYear - 1 : anchorYear;
+  }
+  const completeYear = completed.year ?? applyYear + (crossesYear ? 1 : 0);
+  return { applyISO: iso(applyYear, applied.mm, applied.dd), completeISO: iso(completeYear, completed.mm, completed.dd) };
 }
 
 function makeStores() {
@@ -589,10 +608,24 @@ function officeFromCells(cells, jurisdiction) {
   return null;
 }
 
+const invalidPairs = new WeakMap();
+function validCalendarDate(value) {
+  const time = Date.parse(value + "T00:00:00Z");
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+}
 function addEntry(stores, jurisdictionId, typeId, officeName, baseYear, applied, completed) {
-  const { applyYear, completeYear } = resolveYears(baseYear, applied.mm, completed.mm);
-  const applyISO = iso(applyYear, applied.mm, applied.dd);
-  const completeISO = iso(completeYear, completed.mm, completed.dd);
+  const { applyISO, completeISO } = resolveDatePair(baseYear, applied, completed);
+  const dateMatches = (parts, value) => validCalendarDate(value) &&
+    (!parts.weekday || parts.year || "日月火水木金土"[new Date(value + "T00:00:00Z").getUTCDay()] === parts.weekday);
+  // 明示年があるセルは日付を優先する。年のないセルでは曜日も照合し、誤年を公開しない。
+  // 申請分の期間が明記されていればその範囲も検証する。
+  if (!dateMatches(applied, applyISO) || !dateMatches(completed, completeISO) ||
+      (baseYear.first && (applyISO < baseYear.first || applyISO > baseYear.last))) {
+    const rejected = invalidPairs.get(stores) || [];
+    rejected.push({ jurisdictionId, officeName, applyISO, completeISO });
+    invalidPairs.set(stores, rejected);
+    return;
+  }
   addIsoEntry(stores, jurisdictionId, typeId, officeName, applyISO, completeISO);
 }
 
@@ -646,8 +679,8 @@ function parseDateRow(raw, stores, jurisdiction, currentOffice, baseYear, tableS
   return true;
 }
 
-function parseHtmlTables(html, stores, jurisdiction) {
-  const baseYear = reiwaToYear(html);
+function parseHtmlTables(html, stores, jurisdiction, now = Date.now()) {
+  const baseYear = dateContext(html, now);
   const tokenRe = /<h[1-6]\b[\s\S]*?<\/h[1-6]>|<a\b[^>]*name=["'][^"']+["'][^>]*>[\s\S]*?<\/a>|<tr\b[\s\S]*?<\/tr>/gi;
   let currentOffice = null;
   let inTable = false;
@@ -695,7 +728,7 @@ function parseHtmlTables(html, stores, jurisdiction) {
 }
 
 function parseHtmlMatrixByOfficeRows(html, stores, jurisdiction) {
-  const baseYear = reiwaToYear(html);
+  const baseYear = dateContext(html);
   const rows = rowsOf(html).map((row) => row.filter(Boolean));
   let offices = [];
   let currentApply = null;
@@ -733,8 +766,8 @@ function parseHtmlMatrixByOfficeRows(html, stores, jurisdiction) {
   }
 }
 
-function parseHtmlSequentialOfficeTables(html, stores, jurisdiction) {
-  const baseYear = reiwaToYear(html);
+function parseHtmlSequentialOfficeTables(html, stores, jurisdiction, now = Date.now()) {
+  const baseYear = dateContext(html, now);
   const rows = rowsOf(html).map((row) => row.filter(Boolean));
   const offices = jurisdiction.officeSequence || [];
   let officeIndex = -1;
@@ -773,7 +806,7 @@ function parseHtmlSequentialOfficeTables(html, stores, jurisdiction) {
 }
 
 function parseHtmlNahaMatrix(html, stores, jurisdiction) {
-  const baseYear = reiwaToYear(html);
+  const baseYear = dateContext(html);
   const rows = rowsOf(html).map((row) => row.filter(Boolean));
   let offices = [];
   let currentApply = null;
@@ -814,7 +847,7 @@ function parseHtmlNahaMatrix(html, stores, jurisdiction) {
 }
 
 function parseHtmlSagaMatrix(html, stores, jurisdiction) {
-  const baseYear = reiwaToYear(html);
+  const baseYear = dateContext(html);
   const rows = rowsOf(html).map((row) => row.filter(Boolean));
   let offices = [];
 
@@ -919,8 +952,8 @@ async function pdfTextItems(buf) {
 }
 
 
-function parseOfficeCoordinateItems(items, stores, jurisdiction) {
-  const baseYear = reiwaToYear(items.map(i=>i.text).join(" "));
+function parseOfficeCoordinateItems(items, stores, jurisdiction, now = Date.now()) {
+  const baseYear = dateContext(items.map(i=>i.text).join(" "), now);
   for(const pageNo of new Set(items.map(i=>i.pageNo))) {
     const page=items.filter(i=>i.pageNo===pageNo);
     // 神戸PDFでは午前/午後と日付が同じテキスト要素になることがある。
@@ -956,7 +989,7 @@ function parseOfficeCoordinateItems(items, stores, jurisdiction) {
 async function parsePdf(buf, stores, jurisdiction) {
   if (jurisdiction.id === "maebashi") return parseOfficeCoordinateItems(await pdfTextItems(buf), stores, jurisdiction);
   const lines = await pdfLines(buf);
-  const baseYear = reiwaToYear(lines.join("\n"));
+  const baseYear = dateContext(lines.join("\n"));
   let currentOffice = null;
 
   for (const line of lines) {
@@ -1036,7 +1069,7 @@ function naraDatePair(update, appliedText, completedText) {
 // must never turn a completion date into an application date.
 function parseMatrixCoordinateItems(items, stores, jurisdiction, now = Date.now()) {
   const naraUpdate = jurisdiction.id === "nara" ? naraUpdateISO(items, now) : null;
-  const baseYear = reiwaToYear([...items].sort((a,b)=>a.pageNo-b.pageNo||b.y-a.y).map(i => i.text).join(" "));
+  const baseYear = dateContext([...items].sort((a,b)=>a.pageNo-b.pageNo||b.y-a.y).map(i => i.text).join(" "), now);
   for (const pageNo of new Set(items.map(i => i.pageNo))) {
     const page = items.filter(i => i.pageNo === pageNo);
     // PDF text extraction can merge adjacent office headings into one item.
@@ -1110,12 +1143,12 @@ async function parsePdfMatrixCoordinates(buf, stores, jurisdiction) {
   parseMatrixCoordinateItems(await pdfTextItems(buf), stores, jurisdiction);
 }
 
-async function parsePdfMatrixRows(buf, stores, jurisdiction) {
+async function parsePdfMatrixRows(buf, stores, jurisdiction, now = Date.now()) {
   const lines = await pdfLines(buf);
   const offices = jurisdiction.pdfOffices || [];
   if (offices.length === 0) throw new Error("PDF横長表の庁名リストが未設定です。");
 
-  const baseYear = reiwaToYear(lines.join("\n"));
+  const baseYear = dateContext(lines.join("\n"), now);
   let pendingType = null;
   let pendingRealEstateDueDates = null;
   let currentApply = null;
@@ -1192,7 +1225,7 @@ async function parsePdfMatrixRows(buf, stores, jurisdiction) {
 
 async function parsePdfSaitama(buf, stores, jurisdiction) {
   const lines = await pdfLines(buf);
-  const baseYear = reiwaToYear(lines.join("\n"));
+  const baseYear = dateContext(lines.join("\n"));
   let currentOffice = null;
   let currentApply = null;
   let pendingDueDates = null;
@@ -1246,7 +1279,7 @@ async function parsePdfKobe(buf, stores, jurisdiction) {
 
 async function parsePdfKyotoColumns(buf, stores, jurisdiction) {
   const lines = await pdfLines(buf);
-  const baseYear = reiwaToYear(lines.join("\n"));
+  const baseYear = dateContext(lines.join("\n"));
   const header = lines.find((line) => /庁名/.test(line) && datesInText(line).length >= 3);
   const applyDates = datesInText(header || "");
   if (applyDates.length === 0) throw new Error("京都PDFの申請日列が見つかりません。");
@@ -1285,7 +1318,7 @@ async function parsePdfKyotoColumns(buf, stores, jurisdiction) {
 
 async function parsePdfOkayama(buf, stores, jurisdiction) {
   const items = await pdfTextItems(buf);
-  const baseYear = reiwaToYear(items.map((item) => item.text).join("\n"));
+  const baseYear = dateContext(items.map((item) => item.text).join("\n"));
   const labelItems = items.map((item) => ({ ...item, compact: compactPdfText(item.text) }));
   const applyHeaders = labelItems
     .filter((item) => parseMD(item.text) && item.y < 130 && item.x > 200)
@@ -1334,7 +1367,7 @@ async function parsePdfOkayama(buf, stores, jurisdiction) {
 
 async function parsePdfNagasaki(buf, stores, jurisdiction) {
   const lines = await pdfLines(buf);
-  const baseYear = reiwaToYear(lines.join("\n"));
+  const baseYear = dateContext(lines.join("\n"));
   const offices = ["本局", "諫早支局", "島原支局", "佐世保支局", "平戸支局", "壱岐支局", "五島支局", "対馬支局"];
   let currentApply = null;
 
@@ -1367,11 +1400,21 @@ function countEntries(store) {
   return Object.values(store).reduce((n, office) => n + Object.keys(office).length, 0);
 }
 
-function validateJurisdiction(stores, jurisdiction) {
+function validateJurisdiction(stores, jurisdiction, now = null) {
+  const rejected = (invalidPairs.get(stores) || []).filter(r => r.jurisdictionId === jurisdiction.id);
+  if (rejected.length) console.warn(`警告: ${jurisdiction.label}: 日付・曜日・申請期間の不整合を ${rejected.length} 件除外しました（例: ${rejected[0].officeName}: ${rejected[0].applyISO} / ${rejected[0].completeISO}）`);
   const reversed = [];
   for (const [type, offices] of Object.entries(stores[jurisdiction.id])) for (const [office, dates] of Object.entries(offices)) {
     for (const [applied, due] of Object.entries(dates)) {
       if (due < applied) reversed.push({ type, office, applied, due });
+      else if (now !== null) {
+        const days = (Date.parse(jstDate(now)) - Date.parse(applied)) / 86400000;
+        const duration = (Date.parse(due) - Date.parse(applied)) / 86400000;
+        if (!validCalendarDate(applied) || !validCalendarDate(due) || days < 0 || days > (jurisdiction.id === "tokyo" ? 365 : 90) || duration > 180) {
+          delete dates[applied];
+          console.warn(`警告: ${jurisdiction.label} ${office}: 取得日の範囲外または完了までの期間が異常なため除外: ${applied} / ${due}`);
+        }
+      }
     }
   }
   // 逆転が多ければ列ズレなど系統的な異常の可能性が高いため、局ごと取得を中止する。
@@ -1513,7 +1556,7 @@ async function scrapeJurisdiction(stores, jurisdiction, diagnostics) {
     throw new Error(`未対応の取得形式です: ${jurisdiction.kind}`);
   }
 
-  validateJurisdiction(stores, jurisdiction);
+  validateJurisdiction(stores, jurisdiction, Date.now());
   return sourcePages;
 }
 
@@ -1707,16 +1750,20 @@ function buildOutput(stores, sourcePages, previousOutput, fetchErrors = {}) {
   const merged = prepareDataForOutput(mergedRaw);
   const generatedAt = new Date().toISOString();
   const quarantinedDates = JSON.parse(JSON.stringify(previousOutput?.quarantinedDates || {}));
-  for (const id of ["maebashi", "kobe", "nara", "miyazaki", "okayama", "matsue", "tokushima", "matsuyama"]) {
+  const coordinateParsers = new Set(["maebashi", "kobe", "nara", "miyazaki", "okayama", "matsue", "tokushima", "matsuyama"]);
+  const dateParserRevision = "year-aware-20261228";
+  for (const { id } of JURISDICTIONS) {
     for (const [type, offices] of Object.entries(previousOutput?.data?.[id] || {})) for (const [office, dates] of Object.entries(offices)) {
       const key = [id, type, office].join("|");
-      const suspect = new Set(previousOutput?.parserRevision === "coordinates-20260928" ? (quarantinedDates[key] || []) : Object.keys(dates));
-      // 2026年12月の奈良PDFで年を1年古く処理した既存行を履歴のまま隔離する。
-      // 対象は2025年12月申請→2026年1月完了の行のみ（12月25日時点で43件）。
-      // 旧値を年だけずらして補完せず、公式PDFを再取得できた行だけ採用する。
-      if (id === "nara") {
+      const suspect = new Set(quarantinedDates[key] || []);
+      if (coordinateParsers.has(id) && previousOutput?.parserRevision !== "coordinates-20260928") {
+        for (const date of Object.keys(dates)) suspect.add(date);
+      }
+      if (previousOutput?.dateParserRevision !== dateParserRevision) {
+        // 2026年末に前年の申請日として蓄積された旧変換の疑いがある履歴を隔離。
+        // 数字を一律に1年ずらさず、公式原資料から再取得した行のみ採用する。
         for (const [date, due] of Object.entries(dates)) {
-          if (/^2025-12-/.test(date) && /^2026-01-/.test(due)) suspect.add(date);
+          if (/^2025-(11|12)-/.test(date) && /^2026-/.test(due)) suspect.add(date);
         }
       }
       for (const date of Object.keys(current.data?.[id]?.[type]?.[office] || {})) suspect.delete(date);
@@ -1727,6 +1774,7 @@ function buildOutput(stores, sourcePages, previousOutput, fetchErrors = {}) {
   return {
     schemaVersion: 3,
     parserRevision: "coordinates-20260928",
+    dateParserRevision,
     quarantinedDates,
     generatedAt,
     source: `登記完了予定日（${JURISDICTIONS.length}法務局対応・履歴蓄積）`,
@@ -1813,5 +1861,5 @@ async function main() {
   }
 }
 
-export { JURISDICTIONS, makeStores, parseOfficeCoordinateItems, parseMatrixCoordinateItems, parsePdfMatrixRows, parsePdfMatrixCoordinates, parseHtmlSequentialOfficeTables, validateJurisdiction, extractPdfLink, pdfTextItems, buildOutput };
+export { JURISDICTIONS, makeStores, parseOfficeCoordinateItems, parseMatrixCoordinateItems, parsePdfMatrixRows, parsePdfMatrixCoordinates, parseHtmlTables, parseHtmlSequentialOfficeTables, validateJurisdiction, extractPdfLink, pdfTextItems, buildOutput, dateContext, parseMD, resolveDatePair };
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

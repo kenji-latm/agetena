@@ -43,7 +43,7 @@ test('Okayama: rotated official PDF extracts in displayed coordinates and parses
   const items = await pdfTextItems(pdf);
   assert.deepEqual(items, fixture.items);
   const before = structuredClone(items), stores = makeStores();
-  parseMatrixCoordinateItems(items, stores, jurisdiction);
+  parseMatrixCoordinateItems(items, stores, jurisdiction, Date.parse("2026-10-16T05:00:00Z"));
   validateJurisdiction(stores, jurisdiction);
   assert.deepEqual(stores.okayama, expected);
   assert.deepEqual(items, before);
@@ -67,7 +67,7 @@ test(`Okayama: fixed history survives recovery with other 49 jurisdictions uncha
       }
     }
   }
-  parseMatrixCoordinateItems(fixture.items, stores, jurisdiction);
+  parseMatrixCoordinateItems(fixture.items, stores, jurisdiction, Date.parse("2026-10-16T05:00:00Z"));
   const fetchErrors = takamatsuMissing ? { takamatsu: 'fixture fetch failure' } : {};
   const output = buildOutput(stores, {}, previous, fetchErrors);
   assert.deepEqual(output.publishedTotals.okayama, { realEstate: 18, commercial: 3 });

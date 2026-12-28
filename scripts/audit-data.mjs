@@ -1,20 +1,36 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+const validISO = value => {
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value||'')) return false;
+ const time=Date.parse(value+'T00:00:00Z');
+ return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value;
+};
+const DAY=86400000;
 export function auditData(meta, now=Date.now(), maxAgeHours=3) {
  const issues=[], rows=[];
  const age=(now-Date.parse(meta.generatedAt))/3600000;
+ const snapshotDay=new Date((Number.isFinite(Date.parse(meta.generatedAt))?Date.parse(meta.generatedAt):now)+9*3600000).toISOString().slice(0,10);
  if(!Number.isFinite(age)||age>maxAgeHours||age< -0.1) issues.push('公開データの更新時刻が古いか不正です');
  if(meta.jurisdictions?.length!==50) issues.push('50法務局の一覧がそろっていません');
  for(const j of meta.jurisdictions||[]) {
   const source=meta.sources?.find(s=>s.id===j.id);
-  let count=0,latest='';
+  let count=0,latest='',outOfRange=0,example='';
   if(!source||source.fetchError) issues.push(`${j.label}: ${source?.fetchError||'取得結果なし'}`);
   for(const [type,offices]of Object.entries(meta.publishedDates?.[j.id]||{})) for(const [office,dates]of Object.entries(offices)) for(const date of dates) {
    count++;if(date>latest)latest=date;
    const due=meta.data?.[j.id]?.[type]?.[office]?.[date];
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(due||'')||due<date)issues.push(`${j.label} ${office}: 日付不整合 ${date} / ${due}`);
+   if(!validISO(date)||!validISO(due)||due<date)issues.push(`${j.label} ${office}: 日付不整合 ${date} / ${due}`);
+   else {
+    const days=(Date.parse(snapshotDay)-Date.parse(date))/DAY, duration=(Date.parse(due)-Date.parse(date))/DAY;
+    // 東京は公式サイトの過去の申請分も一覧に掲載されるため1年分を許容。
+    // 局内の最新日だけでは、混在する前年の誤変換を検知できない。
+    if(days<0||days>(j.id==='tokyo'?365:90)||duration>180||meta.quarantinedDates?.[[j.id,type,office].join('|')]?.includes(date)){
+     outOfRange++;if(!example)example=`${office}: ${date} / ${due}`;
+    }
+   }
   }
+  if(outOfRange)issues.push(`${j.label}: 現在掲載データに取得日の範囲外・期間異常・隔離済みの日付が ${outOfRange} 件あります（例: ${example}）`);
   if(!count)issues.push(`${j.label}: 現在取得できた日付が0件です`);
   if(latest&&(now-Date.parse(latest+'T00:00:00+09:00'))>14*86400000)issues.push(`${j.label}: 掲載日付が14日以上更新されていません`);
   rows.push({id:j.id,label:j.label,count,latest,error:source?.fetchError||null});

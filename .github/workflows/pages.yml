@@ -47,14 +47,15 @@ jobs:
       - name: 取得・監査ロジックの回帰テスト
         run: node --test scripts/*test.mjs
 
+      # 日付パーサ等の緊急修正は [refresh-data] をコミットメッセージに付け、公開前に再取得。
       - name: 複数法務局から最新データを取得
-        if: github.event_name != 'push'
+        if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-data]'))
         env:
           TOUKI_DIAGNOSTICS_DIR: .scrape-diagnostics
         run: npm run scrape
 
       - name: 取得失敗局の取得済みPDFを診断用に保存
-        if: always() && github.event_name != 'push'
+        if: always() && (github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-data]'))
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -65,18 +66,18 @@ jobs:
           retention-days: 3
 
       - name: 法務省電子署名一覧を取得
-        if: github.event_name != 'push'
+        if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-data]'))
         run: npm run scrape:signature
 
       - name: 内閣府の祝日一覧を更新
-        if: github.event_name != 'push'
+        if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-data]'))
         run: node scripts/update-holidays.mjs
 
       - name: 営業日計算を検証
         run: node --test scripts/business-days.test.mjs
 
       - name: 更新データをリポジトリへ保存
-        if: github.event_name != 'push'
+        if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-data]'))
         shell: bash
         run: |
           git config user.name "github-actions[bot]"

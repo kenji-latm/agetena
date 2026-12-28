@@ -11,7 +11,7 @@ const parse = id => {
 test('宮崎: 2026-11-04 PDFの庁名上段を混入せず全9行・6列と商業本局を読む',()=>{
  const {items}=JSON.parse(fs.readFileSync(new URL('fixtures/miyazaki-20261104.json',import.meta.url)));
  const j=JURISDICTIONS.find(j=>j.id==='miyazaki'),s=makeStores();
- parseMatrixCoordinateItems(items,s,j);validateJurisdiction(s,j);
+ parseMatrixCoordinateItems(items,s,j,Date.parse("2026-11-04T05:00:00Z"));validateJurisdiction(s,j);
  // Transcribed from the preserved official PDF: 権利 rows only, in visual column order.
  const offices=['本局','都城支局','延岡支局','日南支局','高鍋出張所','小林出張所'];
  const applications=['10-22','10-23','10-26','10-27','10-28','10-29','10-30','11-02','11-04'];
@@ -32,7 +32,7 @@ test('宮崎: 2026-11-04 PDFの庁名上段を混入せず全9行・6列と商�
  applications.forEach((a,r)=>expected.commercial.本局['2026-'+a]='2026-'+commercial[r]);
  assert.deepEqual(s.miyazaki,expected);
  // Restricting the band must still reject an incomplete office label.
- assert.throws(()=>parseMatrixCoordinateItems(items.filter(i=>i.text!=='都'),makeStores(),j),/都城支局の列見出しがありません/);
+ assert.throws(()=>parseMatrixCoordinateItems(items.filter(i=>i.text!=='都'),makeStores(),j,Date.parse("2026-11-04T05:00:00Z")),/都城支局の列見出しがありません/);
 });
 for(const id of ['okayama','matsue','tokushima','matsuyama','nara','miyazaki','maebashi','kobe'])test(`${id}: 公式PDFの全申請日・列を読み取る`,()=>{const d=parse(id);for(const os of Object.values(d))for(const ds of Object.values(os))for(const [a,b]of Object.entries(ds)){assert.ok(a.startsWith('2026-'));assert.ok(a<=b);assert.ok(a<='2026-09-28');}});
 test('岡山の新しい縦表',()=>{const d=parse('okayama');assert.equal(d.commercial['本局']['2026-09-25'],'2026-10-02');assert.equal(d.realEstate['倉敷支局']['2026-09-28'],'2026-10-07');});
@@ -47,7 +47,7 @@ test('日付の逆転が多ければ系統的異常として公開前に拒否',
 test('松山: 隣接2庁が一つの文字列でも日付の列を分離する',()=>{
  const {items}=JSON.parse(fs.readFileSync(new URL('fixtures/matsuyama-20261001.json',import.meta.url)));
  const j=JURISDICTIONS.find(j=>j.id==='matsuyama'),s=makeStores();
- parseMatrixCoordinateItems(items,s,j);validateJurisdiction(s,j);
+ parseMatrixCoordinateItems(items,s,j,Date.parse("2026-10-01T05:00:00Z"));validateJurisdiction(s,j);
  assert.equal(Object.keys(s.matsuyama.realEstate).length,7);
  for(const dates of Object.values(s.matsuyama.realEstate))assert.equal(Object.keys(dates).length,5);
  assert.equal(s.matsuyama.realEstate['宇和島支局']['2026-09-25'],'2026-10-01');
@@ -56,7 +56,7 @@ test('松山: 隣接2庁が一つの文字列でも日付の列を分離する',
  assert.equal(s.matsuyama.realEstate['砥部出張所']['2026-09-29'],'2026-10-06');
  assert.equal(s.matsuyama.commercial['本局']['2026-10-01'],'2026-10-06');
  const incomplete=items.filter(i=>!(i.x===494.38 && i.y===694.54));
- assert.throws(()=>parseMatrixCoordinateItems(incomplete,makeStores(),j),/結合された庁名/);
+ assert.throws(()=>parseMatrixCoordinateItems(incomplete,makeStores(),j,Date.parse("2026-10-01T05:00:00Z")),/結合された庁名/);
 });
 test('一覧ページのリンク先に404があっても、そのページだけスキップして残りを取得できる',async()=>{
  const links=['https://houmukyoku.moj.go.jp/tokyo/static/kanryoyotei_00181.htm','https://houmukyoku.moj.go.jp/tokyo/static/kanryoyotei_00182.htm','https://houmukyoku.moj.go.jp/tokyo/static/kanryoyotei_00183.htm'];
@@ -71,7 +71,7 @@ test('一覧ページのリンク先が全件失敗したら例外にする',asy
 test('高知: 完了日行の y が ±1pt ぶれて行が割れても全5庁・全申請日を読む',async()=>{
  const buf=Buffer.from(fs.readFileSync(new URL('fixtures/kochi-20261127.pdf.b64',import.meta.url),'utf8').replace(/\s+/g,''),'base64');
  const j=JURISDICTIONS.find(j=>j.id==='kochi'),s=makeStores();
- await parsePdfMatrixRows(buf,s,j);validateJurisdiction(s,j);
+ await parsePdfMatrixRows(buf,s,j,Date.parse("2026-11-27T05:00:00Z"));validateJurisdiction(s,j);
  // 公式PDFの座標から読み取った期待値。完了日行は y=667.3〜669.0 に分散する。
  const applications=['2026-11-20','2026-11-24','2026-11-25','2026-11-26','2026-11-27'];
  const rows=[
