@@ -8056,7 +8056,7 @@
       "2025-12-25"
     ]
   },
-  "generatedAt": "2026-12-30T11:18:29.874Z",
+  "generatedAt": "2026-12-30T11:52:25.229Z",
   "source": "登記完了予定日（50法務局対応・履歴蓄積）",
   "fetchPolicy": {
     "mode": "scheduledSnapshot",
@@ -8073,7 +8073,7 @@
         "https://houmukyoku.moj.go.jp/sapporo/static/page000061.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "hakodate",
@@ -8083,7 +8083,7 @@
         "https://houmukyoku.moj.go.jp/hakodate/static/Kanryouyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "asahikawa",
@@ -8093,7 +8093,7 @@
         "https://houmukyoku.moj.go.jp/asahikawa/static/touki.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kushiro",
@@ -8103,7 +8103,7 @@
         "https://houmukyoku.moj.go.jp/kushiro/static/page000075.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "sendai",
@@ -8113,7 +8113,7 @@
         "https://houmukyoku.moj.go.jp/sendai/static/Touki_kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "fukushima",
@@ -8123,7 +8123,7 @@
         "https://houmukyoku.moj.go.jp/fukushima/static/HP.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "yamagata",
@@ -8133,7 +8133,7 @@
         "https://houmukyoku.moj.go.jp/yamagata/static/sinkanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "morioka",
@@ -8143,7 +8143,7 @@
         "https://houmukyoku.moj.go.jp/morioka/static/category_00015.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "akita",
@@ -8153,7 +8153,7 @@
         "https://houmukyoku.moj.go.jp/akita/static/newpege1.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "aomori",
@@ -8163,7 +8163,7 @@
         "https://houmukyoku.moj.go.jp/aomori/static/kanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "tokyo",
@@ -8205,7 +8205,7 @@
         "https://houmukyoku.moj.go.jp/tokyo/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "yokohama",
@@ -8215,7 +8215,7 @@
         "https://houmukyoku.moj.go.jp/yokohama/static/kanryoyoteibi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "saitama",
@@ -8225,7 +8225,7 @@
         "https://houmukyoku.moj.go.jp/saitama/content/001142352.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "chiba",
@@ -8235,7 +8235,7 @@
         "https://houmukyoku.moj.go.jp/chiba/static/kanryoyoteibi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "mito",
@@ -8245,7 +8245,7 @@
         "https://houmukyoku.moj.go.jp/mito/static/kanryouyoteibi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "utsunomiya",
@@ -8255,7 +8255,7 @@
         "https://houmukyoku.moj.go.jp/utsunomiya/static/kanryouPage.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "maebashi",
@@ -8265,7 +8265,7 @@
         "https://houmukyoku.moj.go.jp/maebashi/content/001253538.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kofu",
@@ -8275,7 +8275,7 @@
         "https://houmukyoku.moj.go.jp/kofu/static/kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "nagano",
@@ -8285,7 +8285,7 @@
         "https://houmukyoku.moj.go.jp/nagano/static/kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "niigata",
@@ -8295,7 +8295,7 @@
         "https://houmukyoku.moj.go.jp/niigata/static/yotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "shizuoka",
@@ -8305,7 +8305,7 @@
         "https://houmukyoku.moj.go.jp/shizuoka/static/yotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "nagoya",
@@ -8315,7 +8315,7 @@
         "https://houmukyoku.moj.go.jp/nagoya/static/toukikanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "gifu",
@@ -8325,7 +8325,7 @@
         "https://houmukyoku.moj.go.jp/gifu/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "tsu",
@@ -8335,7 +8335,7 @@
         "https://houmukyoku.moj.go.jp/tsu/static/toki_kanryo.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "fukui",
@@ -8345,7 +8345,7 @@
         "https://houmukyoku.moj.go.jp/fukui/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kanazawa",
@@ -8355,7 +8355,7 @@
         "https://houmukyoku.moj.go.jp/kanazawa/static/kanryouyoteibi.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "toyama",
@@ -8365,7 +8365,7 @@
         "https://houmukyoku.moj.go.jp/toyama/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "osaka",
@@ -8375,7 +8375,7 @@
         "https://houmukyoku.moj.go.jp/osaka/static/kanryobi.html"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kyoto",
@@ -8385,7 +8385,7 @@
         "https://houmukyoku.moj.go.jp/kyoto/content/001476764.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kobe",
@@ -8395,7 +8395,7 @@
         "https://houmukyoku.moj.go.jp/kobe/content/001476756.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "nara",
@@ -8405,7 +8405,7 @@
         "https://houmukyoku.moj.go.jp/nara/content/001137057.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "otsu",
@@ -8415,7 +8415,7 @@
         "https://houmukyoku.moj.go.jp/otsu/content/001476736.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "wakayama",
@@ -8425,7 +8425,7 @@
         "https://houmukyoku.moj.go.jp/wakayama/content/001153033.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "hiroshima",
@@ -8435,7 +8435,7 @@
         "https://houmukyoku.moj.go.jp/hiroshima/static/kanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "okayama",
@@ -8445,7 +8445,7 @@
         "https://houmukyoku.moj.go.jp/okayama/content/000134164.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "yamaguchi",
@@ -8455,7 +8455,7 @@
         "https://houmukyoku.moj.go.jp/yamaguchi/static/kanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "tottori",
@@ -8465,7 +8465,7 @@
         "https://houmukyoku.moj.go.jp/tottori/content/000135641.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "matsue",
@@ -8475,7 +8475,7 @@
         "https://houmukyoku.moj.go.jp/matsue/content/001471125.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "takamatsu",
@@ -8485,7 +8485,7 @@
         "https://houmukyoku.moj.go.jp/takamatsu/content/001476723.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "tokushima",
@@ -8495,7 +8495,7 @@
         "https://houmukyoku.moj.go.jp/tokushima/content/001476726.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kochi",
@@ -8505,7 +8505,7 @@
         "https://houmukyoku.moj.go.jp/kochi/content/001414262.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "matsuyama",
@@ -8515,7 +8515,7 @@
         "https://houmukyoku.moj.go.jp/matsuyama/content/001469548.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "saga",
@@ -8525,7 +8525,7 @@
         "https://houmukyoku.moj.go.jp/saga/static/saga.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "fukuoka",
@@ -8535,7 +8535,7 @@
         "https://houmukyoku.moj.go.jp/fukuoka/static/kanryoubi.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "nagasaki",
@@ -8545,7 +8545,7 @@
         "https://houmukyoku.moj.go.jp/nagasaki/content/000133576.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kumamoto",
@@ -8555,7 +8555,7 @@
         "https://houmukyoku.moj.go.jp/kumamoto/content/001476745.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "oita",
@@ -8565,7 +8565,7 @@
         "https://houmukyoku.moj.go.jp/oita/static/kanryoyotei.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "kagoshima",
@@ -8575,7 +8575,7 @@
         "https://houmukyoku.moj.go.jp/kagoshima/content/001476735.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "miyazaki",
@@ -8585,7 +8585,7 @@
         "https://houmukyoku.moj.go.jp/miyazaki/page000082_00002.pdf"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     },
     {
       "id": "naha",
@@ -8595,14 +8595,14 @@
         "https://houmukyoku.moj.go.jp/naha/static/toukikanryou.htm"
       ],
       "fetchError": null,
-      "lastSuccessfulFetchAt": "2026-12-30T11:18:29.874Z"
+      "lastSuccessfulFetchAt": "2026-12-30T11:52:25.229Z"
     }
   ],
   "note": "AM/PMは区別せず、同一申請日の遅い方の完了予定日を採用。不動産（表示）登記は対象外。過去に取得できた申請日データは履歴として保持。",
   "history": {
     "enabled": true,
     "startedAt": "2026-06-24T02:45:48.241Z",
-    "previousGeneratedAt": "2026-12-30T03:32:27.460Z",
+    "previousGeneratedAt": "2026-12-30T11:18:29.874Z",
     "currentEntries": 13290,
     "retainedEntries": 59780,
     "addedEntries": 0,
